@@ -72,7 +72,7 @@ public:
             for (auto& v : voices)
             {
                 if (! v.active) continue;
-                const double w = std::sin (M_PI * (double) v.age / (double) grain);
+                const double w = std::sin (pi * (double) v.age / (double) grain);
                 const float win = (float) (w * w);
                 const double pos = (double) newest - v.delay;
                 const int64_t ip = (int64_t) std::floor (pos);
@@ -93,6 +93,7 @@ private:
     struct Voice { bool active = false; double delay = 0; int age = 0; };
 
     static constexpr int margin = 4; // sécurité d'interpolation (causalité)
+    static constexpr double pi = 3.14159265358979323846; // M_PI absent sous MSVC
 
     double nominalDelay (double r) const
     {
